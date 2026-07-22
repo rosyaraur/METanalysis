@@ -1,31 +1,5 @@
 ## Methodology Documentation: Spatial Mixed Model Analysis of Multi-Environment Trials
-
-### 1. Overview and Experimental Design
-
-The objective of this methodology is to evaluate the performance of distinct genotypes across multiple environments while properly accounting for localized spatial field trends. The experimental design is structured to handle multi-environment trials (MET) employing incomplete block designs.
-
-* **Plant Material:** The evaluation consists of distinct genotypes (e.g., introduced lines and local checks).
-* **Trial Layout:** Trials are laid out using either triple lattice or alpha lattice designs, dependent on the number of entries.
-* **Spatial Arrangement:** Within each trial/environment, experimental plots are arranged in a contiguous rectangular or square array defined by rows and columns. This grid layout is a strict prerequisite for the application of the two-dimensional spatial correlation models.
-
-### 2. Data Collection
-
-Phenotypic data is collected at both the plot and plant levels to capture physiological and agronomic traits.
-
-* **Plot-Based Traits:**
-* **Days to Flowering (DTF):** Recorded as the number of days from planting until 50% of the plants in a plot display at least one open flower.
-* **Days to Maturity (DTM):** Recorded when at least 90% of the pods on 85% of the plants turn yellow.
-* **Adjusted Grain Yield:** Harvested from the central rows of each plot, tested for moisture content, and adjusted to a standard 12.5% moisture level.
-
-
-* **Plant-Based Traits:**
-* **Yield Components:** Measurements such as the number of mature pods per plant, averaged across randomly selected plants within the harvestable area.
-
-
-
----
-
-### 3. Statistical Modeling Framework
+### 1. Statistical Modeling Framework
 
 To accurately rank genotypes and separate true genetic effects from field heterogeneity, a Linear Mixed Model (LMM) is employed. The standard LMM is defined as:
 
@@ -39,7 +13,7 @@ Where:
 * $\mathbf{X}$ and $\mathbf{Z}$ are the design matrices for the fixed and random effects, respectively.
 * $\boldsymbol{\epsilon}$ is the vector of random residual errors.
 
-#### 3.1 Two-Dimensional Spatial Correction ($AR1 \times AR1$)
+#### 1.1 Two-Dimensional Spatial Correction ($AR1 \times AR1$)
 
 Traditional ANOVA assumes that residuals are independent and identically distributed ($\boldsymbol{\epsilon} \sim N(0, \sigma^2_e \mathbf{I})$). However, because experimental plots situated closer to one another are more likely to share micro-environmental similarities (e.g., soil fertility, moisture gradients), spatial correlations must be modeled.
 
@@ -62,7 +36,7 @@ This structure ensures that the correlation between residuals on adjacent plots 
 
 ---
 
-### 4. Computational Implementation
+### 2. Computational Implementation
 
 Due to the computational intensity of performing matrix algebra on large datasets (specifically the Kronecker product and subsequent matrix inversion), the methodology relies on a hybrid programming approach.
 
